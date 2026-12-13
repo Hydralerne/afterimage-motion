@@ -1,0 +1,12 @@
+{
+  "name": "afterimage-motion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

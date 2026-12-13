@@ -1,0 +1,29 @@
+# Afterimage
+
+![A butterfly dissolving into pixels](public/og-image.png)
+
+Run the motion illusion editor on your own computer with Node.js 18 or newer.
+
+```sh
+npm run dev
+```
+
+Open [localhost:5173](http://localhost:5173). Stop the server with Ctrl+C in its terminal. To use another port, run `PORT=5174 npm run dev`.
+
+The server listens on the loopback interface. All scripts, fonts and video encoding run locally. There are no packages to install and no build step. Uploaded images and videos stay in your browser.
+
+Edit the files in `public/` and refresh the browser. The motion algorithm is in `public/motion.js`, editor controls in `public/app.js`, and video encoding in `public/export.js`.
+
+Use Space for playback, R to reveal the source and F for fullscreen.
+
+Under **Effect → Advanced**, choose square, circle, diamond, or cross. The same pattern appears in the live player, saved frames, and exported videos.
+
+## Static deployment
+
+Use `npm run build` as the build command and `dist` as the publish directory. The local development server only listens on localhost. No server process is required for a static deployment.
+
+The build uses `SITE_URL` for absolute social image links and the canonical URL. Set it to the full public address, including a subfolder if applicable. When unset, the build checks for a hosting provider URL, then falls back to the public GitHub copy of the preview image. You can also serve `public/` directly with that fallback.
+
+## Credits
+
+The project includes [Geist](public/fonts/geist-license.txt), [Geist Mono](public/fonts/geist-mono-license.txt), and [mp4-muxer](public/lib/mp4-muxer-license.txt).
