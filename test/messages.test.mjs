@@ -35,9 +35,11 @@ test('shared messages survive a restart and can be revoked or expire', async t =
   })
   globalThis.fetch=(path,options)=>nativeFetch(new URL(path,base),options)
   await start()
-  const preview=await fetch('/site')
-  assert.equal(preview.headers.get('content-type'),'image/png')
-  assert.deepEqual(Buffer.from(await preview.arrayBuffer()),await readFile('public/og-image.png'))
+  for(const path of ['/og-image.png','/site']){
+    const preview=await fetch(path)
+    assert.equal(preview.headers.get('content-type'),'image/png')
+    assert.deepEqual(Buffer.from(await preview.arrayBuffer()),await readFile('public/og-image.png'))
+  }
   assert.equal((await fetch('/data/messages.sqlite')).status,404)
   const bits=new Uint8Array(320*180)
   bits.fill(1,120,450)
@@ -48,7 +50,14 @@ test('shared messages survive a restart and can be revoked or expire', async t =
   const link=await publish(data)
   const token=new URL(link.url).pathname.slice(1)
   assert.match(token,/^[\w-]{22}$/)
-  assert.equal((await fetch('/'+token)).headers.get('referrer-policy'),'no-referrer')
+  const viewer=await fetch('/'+token)
+  assert.equal(viewer.headers.get('referrer-policy'),'no-referrer')
+  for(const page of [await fetch('/'),viewer]){
+    const html=await page.text()
+    for(const tag of ['property="og:image"','name="twitter:image"']){
+      assert(html.includes('<meta '+tag+' content="https://motion.opsh.io/og-image.png">'))
+    }
+  }
   const payload=Buffer.from(await (await fetch(link.endpoint)).arrayBuffer())
   assert(!payload.includes(Buffer.from('pixels')))
   assert.equal((await fetch(link.endpoint,{method:'DELETE'})).status,404)

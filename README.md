@@ -26,7 +26,7 @@ For Node hosting, use `npm run build` followed by `npm start`. The production se
 
 On [OpenShip](https://openship.io/docs/guides/persistent-storage), keep one running instance and mount the app's `data` directory as persistent storage. The checked-in `openship.json` declares this volume. The database is `data/messages.sqlite`. Mount the directory so SQLite can also write its journal files. Use `DATA_DIR` to select a different persistent directory when self-hosting. Keep it outside `public` and `dist`.
 
-Use an HTTPS root domain and set `SITE_URL` to override the default `https://motion.opsh.io`. The Node server serves the social preview at `/site` from `public/og-image.png` or its built copy. The editor can run statically, but sharing and link playback require this server.
+Use an HTTPS root domain and set `SITE_URL` to override the default `https://motion.opsh.io`. Open Graph and X cards use `/og-image.png` from `public/`. Older links to `/site` still work. The editor can run statically, but sharing and link playback require this server.
 
 ## Message links
 

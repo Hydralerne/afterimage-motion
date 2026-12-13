@@ -11,7 +11,7 @@ if (!['https:', 'http:'].includes(base.protocol) || base.username || base.passwo
 }
 base.search = base.hash = ''
 if (!base.pathname.endsWith('/')) base.pathname += '/'
-const image = new URL('/site', base)
+const image = new URL('/og-image.png', base)
 await cp(source, output, {recursive: true})
 for (const file of ['index.html','message.html']) {
   let html = await readFile(new URL(file, source), 'utf8')
