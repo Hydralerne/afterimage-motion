@@ -4,7 +4,7 @@ import {Muxer,ArrayBufferTarget} from './lib/mp4-muxer.js'
 const $=id=>document.getElementById(id)
 const config={codec:'avc1.420028',width:960,height:540,bitrate:16000000,framerate:30,avc:{format:'avc'}}
 const sleep=n=>new Promise(resolve=>setTimeout(resolve,n))
-const infoText='Save the moving dots as a silent video. The source preview stays out of the recording.'
+const infoText='Save the moving pattern as a silent video. The source preview stays out of the recording.'
 
 async function availableFormats() {
   let mp4=false
@@ -122,7 +122,7 @@ export function setupExport({source,setPlaying,isPlaying,video,range}){
     start.classList.remove('cancel')
     start.querySelector('span').textContent='Export video'
     start.querySelector('svg').style.display=''
-    $('exportInfo').textContent=video()?'The clip starts at the beginning of your video and loops if needed. Only the moving dots are exported, without sound.':infoText
+    $('exportInfo').textContent=video()?'The clip starts at the beginning of your video and loops if needed. The moving pattern is exported without sound.':infoText
     $('exportStatus').textContent=''
     $('progressLabel').textContent='Preparing video…'
     save.hidden=true

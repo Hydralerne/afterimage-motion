@@ -10,7 +10,11 @@ const palette=[
   ['White',[231,231,231]],['Lime',[193,250,107]],['Aqua',[101,227,223]],
   ['Blue',[113,168,255]],['Lavender',[192,154,255]],['Coral',[255,139,129]]
 ]
-const source={mode:'shape',shape:0,words:$('words').value,font:'sans',media:null,threshold:50,invert:false,speed:1,grain:3,pattern:'square',rgb:palette[0][1]}
+const source={
+  mode:'shape',shape:0,words:$('words').value,font:'sans',media:null,threshold:50,invert:false,
+  speed:1,grain:3,pattern:'square',rgb:palette[0][1],style:'pixels',
+  collection:'stickers',size:20,density:1,seed:crypto.getRandomValues(new Uint32Array(1))[0]
+}
 const video=()=>source.mode==='media' && source.media instanceof HTMLVideoElement ? source.media:null
 const duration=()=>video()?.duration || 8
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -84,12 +88,13 @@ function describe() {
   const label=source.mode==='text'?'text':source.mode==='media' && source.media ? 'silhouette':shapes[source.shape].name.toLowerCase()
   const subject=label==='text'||label==='silhouette'?'your '+label:'the '+label
   let hint='Pause or take a screenshot and '+subject+(label==='sparkles'?' disappear.':' disappears.')
-  if(!playing) hint='Press play to see '+subject+' emerge from the noise.'
+  const field=source.style==='objects' ? source.collection : 'dots'
+  if(!playing) hint='Press play to see '+subject+' emerge from the '+field+'.'
   if(reveal) hint='You’re viewing '+subject+'. Hide the source to see the illusion.'
-  if(source.mode==='media' && !source.media) hint='Choose a high-contrast image or video to hide in the dots.'
-  if(source.mode==='text' && !source.words.trim()) hint='Enter a short message to hide in the dots.'
+  if(source.mode==='media' && !source.media) hint='Choose a high-contrast image or video to hide in the '+field+'.'
+  if(source.mode==='text' && !source.words.trim()) hint='Enter a short message to hide in the '+field+'.'
   $('intro').textContent=hint
-  screen.setAttribute('aria-label',(reveal?'Source preview of ':playing?'Moving dots concealing ':'Paused dots concealing ')+subject)
+  screen.setAttribute('aria-label',reveal?'Source preview of '+subject:(playing?'Moving ':'Paused ')+field+' concealing '+subject)
 }
 function setReveal(value) {
   reveal=value
@@ -161,8 +166,39 @@ $('words').oninput=e=>{
 $('words').onkeydown=e=>{ if(e.key==='Enter') e.target.blur() }
 
 $('advanced').onclick=()=>{
-  $('patterns').hidden=!$('patterns').hidden
-  $('advanced').setAttribute('aria-expanded', String(!$('patterns').hidden))
+  const panel=$($('advanced').getAttribute('aria-controls'))
+  panel.hidden=!panel.hidden
+  $('advanced').setAttribute('aria-expanded',String(!panel.hidden))
+}
+function selectStyle(){
+  const objects=location.hash==='#objects'
+  source.style=objects?'objects':'pixels'
+  select(all('[data-style]'),document.querySelector('[data-style="'+source.style+'"]'))
+  screen.classList.toggle('objects',objects)
+  $('styleTitle').textContent=objects?'Objects':'Effect'
+  $('advanced').setAttribute('aria-controls',objects?'densityControl':'patterns')
+  $('advanced').setAttribute('aria-expanded','false')
+  $('patterns').hidden=$('densityControl').hidden=true
+  $('collections').hidden=!objects
+  $('pixelPalette').hidden=objects
+  describe()
+  if(objects){
+    $('grain').min=12
+    $('grain').max=38
+    document.querySelector('label[for=grain]').textContent='Object size'
+    updateSettings()
+    draw()
+  }else setPattern(document.querySelector('[data-pattern="'+source.pattern+'"]'))
+}
+for(const button of all('[data-style]'))button.onclick=()=>{
+  if(source.style!==button.dataset.style)location.hash=button.dataset.style
+}
+window.addEventListener('hashchange',selectStyle)
+for(const button of all('[data-collection]'))button.onclick=()=>{
+  source.collection=button.dataset.collection
+  select($('collections').children,button)
+  describe()
+  draw()
 }
 // The smaller square sizes cannot show a curved edge or a cross.
 let pixelSize=3, detailSize=6
@@ -183,12 +219,15 @@ for(const button of all('[data-pattern]')) button.onclick=()=>setPattern(button)
 function updateSettings() {
   const n=source.speed
   range($('speed'),n,(n*10%1?n.toFixed(2):n.toFixed(1))+'×')
-  range($('grain'),source.grain,source.grain+' px')
+  const size=source.style==='objects'?source.size:source.grain
+  range($('grain'),size,size+' px')
+  range($('density'),source.density,Math.round(source.density*100)+'%')
   range($('threshold'),source.threshold,source.threshold+'%')
 }
-for(const id of ['speed','grain','threshold']) $(id).oninput=e=>{
-  source[id]=Number(e.target.value)
-  if(id==='grain'){
+for(const id of ['speed','grain','threshold','density']) $(id).oninput=e=>{
+  const key=id==='grain' && source.style==='objects'?'size':id
+  source[key]=Number(e.target.value)
+  if(key==='grain'){
     if(source.pattern==='square')pixelSize=source.grain
     else detailSize=source.grain
   }
@@ -198,6 +237,13 @@ for(const id of ['speed','grain','threshold']) $(id).oninput=e=>{
 }
 $('reset').onclick=()=>{
   source.speed=1
+  if(source.style==='objects'){
+    source.size=20
+    source.density=1
+    updateSettings()
+    $('collections').firstElementChild.click()
+    return
+  }
   pixelSize=3
   detailSize=6
   source.rgb=palette[0][1]
@@ -384,15 +430,14 @@ let resumeGuide=false
 $('help').onclick=()=>{
   resumeGuide=playing
   setPlaying(false)
-  const example={...source,mode:'shape',grain:3,shape:0,rgb:palette[0][1]}
+  const example={...source,mode:'shape',grain:3,size:12,shape:0,rgb:palette[0][1]}
   new Motion($('example')).draw(example,0,0)
   new Motion($('exampleShape')).draw(example,0,0,true)
   $('guide').showModal()
 }
 $('guide').onclose=()=>setPlaying(resumeGuide)
 setupExport({source,setPlaying,video,range,isPlaying:()=>playing})
-updateSettings()
-draw()
+selectStyle()
 document.fonts.ready.then(()=>{view.key='';draw()})
 setPlaying(!reduced.matches)
 reduced.addEventListener('change',e=>{if(e.matches)setPlaying(false)})

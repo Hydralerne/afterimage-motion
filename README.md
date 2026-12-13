@@ -16,7 +16,9 @@ Edit the files in `public/` and refresh the browser. The motion algorithm is in 
 
 Use Space for playback, R to reveal the source and F for fullscreen.
 
-Under **Effect → Advanced**, choose square, circle, diamond, or cross. The same pattern appears in the live player, saved frames, and exported videos.
+Switch between **Pixels** and **[Objects](http://localhost:5173/#objects)** above the player. In Objects, choose stickers, fruit, or confetti. Adjust object size or open Advanced to change how densely the objects overlap. The centers of whole objects determine which way they move, so there are no cut edges along the hidden shape.
+
+In Pixels, open **Effect → Advanced** to choose a square, circle, diamond, or cross. Both modes work with the built-in shapes, text, and local images and videos. The pattern carries through to video exports and still captures.
 
 ## Static deployment
 

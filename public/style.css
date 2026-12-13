@@ -39,7 +39,16 @@ nav{gap:30px;font-size:.94rem}
 .primary:hover,.play:hover{background:#d2ff95}
 .primary:active,.play:active{background:#aae94b}
 .wide{width:100%;margin-top:24px;min-height:46px}
-.intro{margin:clamp(34px,5vh,60px) 0 32px}
+.intro{margin:clamp(34px,5vh,60px) 0 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:15px}
+#styles{margin:0 0 2px;background:var(--surface);border:1px solid var(--border);height:48px;width:252px;flex:none;border-radius:12px}
+#styles svg{width:19px;height:19px}
+#styles button{gap:9px}
+#collections{margin:14px 0 0}
+#screen.objects{image-rendering:auto}
+@media(max-width:880px){
+  .intro{flex-direction:column;align-items:flex-start}
+  #styles{height:44px;width:100%;margin:0}
+}
 h1{font-size:clamp(3rem,4.35vw,4rem);font-weight:580;line-height:1.1;letter-spacing:-.061em}
 h1 span{color:var(--green)}
 .intro p{text-wrap:pretty;margin-top:12px;color:var(--secondary);font-size:1.13rem;line-height:1.5;letter-spacing:-.013em}

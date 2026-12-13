@@ -1,3 +1,5 @@
+import {ObjectField} from './objects.js'
+
 // The gallery and motion masks share these 100-unit vector silhouettes.
 const round = n => +n.toFixed(3)
 function circle(x, y, r) {
@@ -203,10 +205,17 @@ export class Motion {
     this.display.fillRect(0,0,this.canvas.width,this.canvas.height)
   }
   draw(source,time,flow,preview=false) {
-    this.resize(source.grain)
+    const objects=source.style==='objects'
+    const resolution=objects ? 3 : source.grain
+    this.resize(resolution)
     this.silhouette(source,time)
+    if(objects && !preview){
+      this.objects??=new ObjectField(this.canvas.width,this.canvas.height,source.seed)
+      this.objects.draw(this.display,source,flow,this.bits,this.w,this.h)
+      return
+    }
     const {w,h,stride,inside,outside,pixels,bits}=this
-    const [r,g,b]=source.rgb
+    const [r,g,b]=objects ? [231,231,231] : source.rgb
     const bright=0xff000000|(b<<16)|(g<<8)|r
     const dark=0xff212020
     // The two independent textures have identical single-frame statistics.
@@ -222,7 +231,7 @@ export class Motion {
     }
     this.dots.putImageData(this.image,0,0)
     this.display.imageSmoothingEnabled=false
-    this.display.drawImage(this.grid,0,0,w*source.grain,h*source.grain)
+    this.display.drawImage(this.grid,0,0,w*resolution,h*resolution)
     if(source.pattern && source.pattern!=='square' && !preview) this.stencil(source.pattern,source.grain)
   }
 }
