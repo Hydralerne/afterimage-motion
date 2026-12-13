@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "node server.mjs --local",
     "build": "node build.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "test": "node --test"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=22.13"
+  }
 }

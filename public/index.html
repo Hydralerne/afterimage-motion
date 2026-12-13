@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="Afterimage">
   <meta property="og:title" content="Afterimage — Hidden in motion">
   <meta property="og:description" content="Hide shapes, text, photos, and videos in moving pixels or colorful objects. Pause and watch them disappear.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/Hydralerne/afterimage-motion/main/public/og-image.png">
+  <meta property="og:image" content="https://motion.opsh.io/site">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Afterimage — Hidden in motion">
   <meta name="twitter:description" content="Hide shapes, text, photos, and videos in moving pixels or colorful objects. Pause and watch them disappear.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/Hydralerne/afterimage-motion/main/public/og-image.png">
+  <meta name="twitter:image" content="https://motion.opsh.io/site">
   <meta name="twitter:image:alt" content="A lime butterfly dissolving into pixels beside the words Hidden in motion.">
   <link rel="icon" type="image/svg+xml" href="./mark.svg">
   <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,6 +27,8 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9.1 9a2.94 2.94 0 0 1 5.8.6c0 2.1-2.9 2.32-2.9 4.2m0 3.25v.05"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2.5V15m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5" y="4" width="5" height="16" rx="1.3"/><rect x="14" y="4" width="5" height="16" rx="1.3"/></g></symbol>
@@ -47,9 +49,11 @@
 <header>
   <div class="wrap topbar">
     <div class="brand"><img src="./mark.svg" width="45" height="36" alt="">Afterimage</div>
+    <a class="deploy-badge" href="https://openship.io/pricing" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></svg>Deploy your own site</a>
     <nav aria-label="Studio">
       <button id="help" aria-label="How it works"><svg class="icon"><use href="#i-help"/></svg><span>How it works</span></button>
-      <button id="export" class="primary"><svg class="icon"><use href="#i-download"/></svg>Export video</button>
+      <button id="export" aria-label="Export video" title="Export video"><svg class="icon"><use href="#i-download"/></svg><span>Export video</span></button>
+      <button id="share" class="primary"><svg class="icon"><use href="#i-share"/></svg>Share</button>
     </nav>
   </div>
 </header>
@@ -57,7 +61,7 @@
   <div class="intro">
     <div>
       <h1>Hidden in motion<span>.</span></h1>
-      <p id="intro">Pause or take a screenshot and the butterfly disappears.</p>
+      <p id="intro">Write a message and share a link. Pause to make the words disappear.</p>
     </div>
     <div id="styles" class="switch" role="group" aria-label="Illusion style">
       <button data-style="pixels" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 1h5v5H1zM8 1h5v5H8zM15 1h4v5h-4zM1 8h5v5H1zM15 8h4v5h-4zM8 15h5v4H8zM15 15h4v4h-4z"/></svg>Pixels</button>
@@ -68,7 +72,7 @@
     <section aria-label="Motion player" class="player-column">
       <div class="player" id="player">
         <div class="screen">
-          <canvas id="screen" width="960" height="540" role="img" aria-label="A butterfly visible only in moving dots"></canvas>
+          <canvas id="screen" width="960" height="540" role="img" aria-label="A message visible only in moving dots"></canvas>
           <span id="revealed" hidden>Source preview</span>
           <div id="toast" role="status"></div>
         </div>
@@ -94,14 +98,14 @@
           <button id="reveal" aria-pressed="false" aria-keyshortcuts="R"><svg class="icon"><use href="#i-eye"/></svg><span>Reveal</span></button>
         </div>
         <div class="switch" role="group" aria-label="Source type">
-          <button data-mode="shape" aria-pressed="true"><svg class="icon"><use href="#i-shape"/></svg>Shape</button>
-          <button data-mode="text" aria-pressed="false"><svg class="icon"><use href="#i-type"/></svg>Text</button>
+          <button data-mode="text" aria-pressed="true"><svg class="icon"><use href="#i-type"/></svg>Text</button>
+          <button data-mode="shape" aria-pressed="false"><svg class="icon"><use href="#i-shape"/></svg>Shape</button>
           <button data-mode="media" aria-pressed="false"><svg class="icon"><use href="#i-upload"/></svg>Upload</button>
         </div>
-        <div class="source-body" id="shapePanel">
+        <div class="source-body" id="shapePanel" hidden>
           <div id="shapes" role="group" aria-label="Choose a shape"></div>
         </div>
-        <div class="source-body text-panel" id="textPanel" hidden>
+        <div class="source-body text-panel" id="textPanel">
           <div class="field-label"><label for="words">Your text</label><span id="count">5 / 32</span></div>
           <input id="words" required pattern=".*\S.*" dir="auto" type="text" maxlength="32" value="HELLO" placeholder="Type a message" autocomplete="off">
           <div class="styles" role="group" aria-label="Typeface">
@@ -168,6 +172,21 @@
   </div>
 </main>
 
+<dialog id="sharing" aria-labelledby="shareTitle">
+  <button class="dialog-close" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+  <h2 id="shareTitle">Share a message</h2>
+  <p id="linkStatus" role="status">Creating your link…</p>
+  <div id="linkReady" hidden>
+    <input aria-label="Share link" id="shareLink" type="text" readonly spellcheck="false">
+    <div class="sendActions">
+      <button id="copyLink" class="primary"><svg class="icon"><use href="#i-copy"/></svg><span>Copy link</span></button>
+      <button id="sendLink" hidden><svg class="icon"><use href="#i-share"/></svg>Send</button>
+    </div>
+    <p class="note">Anyone with this link can play and record the animation. A screenshot captures only the pattern.</p>
+    <div class="linkFooter"><span id="expiry"></span><button id="deleteLink">Delete link</button></div>
+  </div>
+  <button id="retryShare" class="primary wide" hidden>Try again</button>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
   <button class="dialog-close" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
   <h2 id="guideTitle">How it works</h2>

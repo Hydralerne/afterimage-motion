@@ -1,5 +1,6 @@
 import { Motion, shapes, shapeIcon } from './motion.js'
 import { setupExport } from './export.js'
+import { setupSharing } from './share.js'
 
 const $=id=>document.getElementById(id)
 const all=selector=>[...document.querySelectorAll(selector)]
@@ -11,7 +12,7 @@ const palette=[
   ['Blue',[113,168,255]],['Lavender',[192,154,255]],['Coral',[255,139,129]]
 ]
 const source={
-  mode:'shape',shape:0,words:$('words').value,font:'sans',media:null,threshold:50,invert:false,
+  mode:'text',shape:0,words:$('words').value,font:'sans',media:null,threshold:50,invert:false,
   speed:1,grain:3,pattern:'square',rgb:palette[0][1],style:'pixels',
   collection:'stickers',size:20,density:1,seed:crypto.getRandomValues(new Uint32Array(1))[0]
 }
@@ -88,6 +89,7 @@ function describe() {
   const label=source.mode==='text'?'text':source.mode==='media' && source.media ? 'silhouette':shapes[source.shape].name.toLowerCase()
   const subject=label==='text'||label==='silhouette'?'your '+label:'the '+label
   let hint='Pause or take a screenshot and '+subject+(label==='sparkles'?' disappear.':' disappears.')
+  if(source.mode==='text')hint='Write a message and share a link. Pause to make the words disappear.'
   const field=source.style==='objects' ? source.collection : 'dots'
   if(!playing) hint='Press play to see '+subject+' emerge from the '+field+'.'
   if(reveal) hint='You’re viewing '+subject+'. Hide the source to see the illusion.'
@@ -140,6 +142,8 @@ for(const tab of all('[data-mode]')) tab.onclick=()=>{
   if(newMode===source.mode) return
   video()?.pause()
   source.mode=newMode
+  $('share').hidden=newMode==='media'
+  $('export').classList.toggle('primary',newMode==='media')
   select(all('[data-mode]'),tab)
   for(const el of all('.source-body')) el.hidden=el.id!==newMode+'Panel'
   position=video()?.currentTime||0
@@ -157,6 +161,9 @@ for(const type of all('[data-font]')) type.onclick=()=>{
   select(all('[data-font]'),type)
   draw()
 }
+$('words').addEventListener('focus',()=>{
+  if($('words').value===$('words').defaultValue)$('words').select()
+},{once:true})
 $('words').oninput=e=>{
   source.words=e.target.value
   $('count').textContent=source.words.length+' / 32'
@@ -437,6 +444,7 @@ $('help').onclick=()=>{
 }
 $('guide').onclose=()=>setPlaying(resumeGuide)
 setupExport({source,setPlaying,video,range,isPlaying:()=>playing})
+setupSharing(source,view)
 selectStyle()
 document.fonts.ready.then(()=>{view.key='';draw()})
 setPlaying(!reduced.matches)

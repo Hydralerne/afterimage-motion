@@ -283,3 +283,47 @@ progress::-moz-progress-bar{background:var(--green)}
 @media(max-width:480px){
   #revealed{top:6px;left:6px;font-size:.75rem;padding:4px 8px}
 }
+
+/* Sharing and the recipient's playback-only page. */
+.brand{color:var(--text);text-decoration:none}
+#export:not(.primary){color:#e8e9ed}
+#export:not(.primary):hover{color:var(--green)}
+#export .icon{height:18px;width:18px}
+#shareLink{width:100%;display:block;margin-top:20px;color:#eeeef2;font:500 .875rem var(--mono);padding:14px 12px;border:1px solid #414248;background:#101114;border-radius:9px}
+.sendActions,.linkFooter{display:flex;align-items:center;gap:12px}
+.sendActions{margin:14px 0 20px}
+.sendActions button{flex:1;min-height:44px}
+#sendLink{border:1px solid #46474d;border-radius:10px}
+.linkFooter{border-top:1px solid var(--border);margin-top:20px;padding-top:16px;justify-content:space-between;font-size:.875rem;color:var(--secondary)}
+#deleteLink{color:#ffa9ab;min-height:28px}
+#deleteLink:hover{text-decoration:underline}
+.deploy-badge{padding:7px 12px;color:var(--green);font-size:.855rem;line-height:1.25;display:inline-flex;align-items:center;gap:7px;margin-left:22px;margin-right:auto;border-radius:30px;border:1px solid #c1fa6b50;background:#c1fa6b0a;text-decoration:none;font-weight:500;white-space:nowrap}
+.deploy-badge:hover{background:#c1fa6b1f;border-color:var(--green)}
+.deploy-badge .icon{width:16px;height:16px}
+.viewer main{max-width:900px;text-align:center;padding:clamp(34px,6vh,82px) 0 56px}
+.viewer h1{font-size:clamp(2rem,4vw,3.6rem)}
+#hint{margin:14px auto 27px;line-height:1.5;color:var(--secondary);font-size:1.07rem}
+.viewer #fullscreen{margin-left:auto}
+#playLabel{font-weight:500}
+@media(max-width:960px){
+  .topbar nav{gap:16px}
+  .deploy-badge{margin-left:14px}
+  #help span{display:none}
+}
+@media(max-width:795px){
+  #export:not(.primary){min-width:29px;padding:0;min-height:38px}
+  #export:not(.primary) span{display:none}
+}
+@media(max-width:675px){
+  .topbar nav{gap:11px}
+  #share,.viewer .primary{padding:0 13px;font-size:.875rem;min-height:38px}
+  .topbar:has(.deploy-badge){flex-wrap:wrap;height:auto;padding:13px 0 11px;row-gap:10px}
+  .deploy-badge{order:3;flex-basis:100%;justify-content:center;margin:0;border-radius:8px;font-size:.84rem}
+  #hint{font-size:1rem;margin:14px auto 20px}
+  .viewer main{padding-top:12vh}
+}
+@media(max-width:385px){
+  .topbar nav{gap:8px}
+  #share,.viewer .primary{padding:0 10px;font-size:.8125rem;gap:5px}
+  #share .icon{width:16px}
+}

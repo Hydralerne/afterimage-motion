@@ -145,6 +145,13 @@ export class Motion {
   }
   silhouette(source, time) {
     const {w,h,sample:ctx,bits}=this
+    if(source.mode==='message'){
+      if(this.sharedBits!==source.mask){
+        bits.set(source.mask)
+        this.sharedBits=source.mask
+      }
+      return
+    }
     const {mode,shape,media,threshold,invert}=source
     const useMedia=mode==='media' && media
     const key = mode==='text' ? source.font+':'+source.words : ''

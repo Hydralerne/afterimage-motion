@@ -2,7 +2,7 @@
 
 ![A butterfly dissolving into pixels](public/og-image.png)
 
-Run the motion illusion editor on your own computer with Node.js 18 or newer.
+Run the motion illusion editor on your own computer with Node.js 22.13 or newer.
 
 ```sh
 npm run dev
@@ -24,9 +24,19 @@ In Pixels, open **Effect → Advanced** to choose a square, circle, diamond, or 
 
 For Node hosting, use `npm run build` followed by `npm start`. The production server listens on `0.0.0.0` at the host's `PORT` (default 5173) and accepts the public domain forwarded by a reverse proxy. It serves `dist/` after a build or `public/` on a fresh checkout without a build.
 
-For static hosting, use `npm run build` as the build command and `dist` as the publish directory. No server process is required.
+On [OpenShip](https://openship.io/docs/guides/persistent-storage), keep one running instance and mount the app's `data` directory as persistent storage. The checked-in `openship.json` declares this volume. The database is `data/messages.sqlite`. Mount the directory so SQLite can also write its journal files. Use `DATA_DIR` to select a different persistent directory when self-hosting. Keep it outside `public` and `dist`.
 
-The build uses `SITE_URL` for absolute social image links and the canonical URL. Set it to the full public address, including a subfolder if applicable. When unset, the build checks for a hosting provider URL, then falls back to the public GitHub copy of the preview image. You can also serve `public/` directly with that fallback.
+Use an HTTPS root domain and set `SITE_URL` to override the default `https://motion.opsh.io`. The Node server serves the social preview at `/site` from `public/og-image.png` or its built copy. The editor can run statically, but sharing and link playback require this server.
+
+## Message links
+
+Open Text or Shape and select Share. Copy the link or use the device share sheet. The link opens a separate player without editor controls. Uploads stay in the editor and can be exported as video.
+
+The sender's browser renders the words to a binary mask, encrypts the mask and visual settings with AES-GCM, and uploads the encrypted data. SQLite stores a key digest, ciphertext, expiry time, and a hash of a separate deletion secret. Links expire after seven days. The sender can delete the current link in the Share dialog while the editor session is open. Deletion and expiry stop new loads. They cannot erase a copy already received.
+
+The URL path carries the decryption key. Treat the full link as private. Anyone who gets it, including systems that log request paths, can read the message. A paused frame hides the words, but a video recording or access to the browser's animation data can reveal them. Avoid sensitive information.
+
+Run `npm test` to exercise sharing, server restarts, expiry, and deletion with a temporary database.
 
 ## Credits
 

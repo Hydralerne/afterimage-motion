@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0e10">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>A message in motion — Afterimage</title>
+  <meta property="og:title" content="A message in motion">
+  <meta property="og:description" content="Someone sent you a hidden message. Play the animation to see it.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://motion.opsh.io/site">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://motion.opsh.io/site">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/viewer.js"></script>
+</head>
+<body class="viewer">
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><img src="/mark.svg" width="45" height="36" alt="">Afterimage</a>
+    <a class="primary" href="/">Create your own</a>
+  </div>
+</header>
+<main class="wrap">
+  <h1>A message in motion<span>.</span></h1>
+  <p id="hint" role="status">Opening your message…</p>
+  <div class="player" id="player" hidden>
+    <div class="screen">
+      <canvas id="screen" width="960" height="540" role="img" aria-label="A hidden message in a moving pattern"></canvas>
+    </div>
+    <div class="transport">
+      <button class="play" id="play" aria-label="Play" aria-keyshortcuts="Space">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>
+      </button>
+      <span id="playLabel">Play</span>
+      <button id="fullscreen" aria-label="Fullscreen" title="Fullscreen">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m-4 12h4v-4M8 20H4v-4"/></svg>
+      </button>
+    </div>
+  </div>
+  <button id="reload" class="primary" hidden>Try again</button>
+  <noscript>Enable JavaScript to read this message.</noscript>
+</main>
+</body>
+</html>
